@@ -551,7 +551,7 @@ void main() {
           if (callCount == 1) {
             return completer.future;
           }
-          return Future.value('Regenerated video transcription');
+          return Future.syncValue('Regenerated video transcription');
         });
 
         await pumpDialog(tester, makeItem());
