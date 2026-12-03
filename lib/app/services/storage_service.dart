@@ -40,7 +40,7 @@ class StorageService {
   }) {
     final cached = _thumbnailCache[uri];
     if (cached != null) {
-      return Future.value(cached);
+      return Future.syncValue(cached);
     }
 
     return _pendingThumbnails.putIfAbsent(uri, () async {
