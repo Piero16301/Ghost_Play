@@ -26,8 +26,9 @@ Welcome to the comprehensive documentation for the **Ghost Play** application. T
    - [Settings (`lib/settings`)](#42-settings-libsettings)
 5. [Localization (`lib/l10n`)](#localization-libl10n)
 6. [Bootstrap & Entrypoint](#bootstrap--entrypoint)
-7. [Packages & Data Models](#packages--data-models)
-8. [Configuration & Testing](#configuration--testing)
+7. [Android Native Layer (`ghostplay/storage`)](#android-native-layer-ghostplaystorage)
+8. [Packages & Data Models](#packages--data-models)
+9. [Configuration & Testing](#configuration--testing)
 
 ---
 
@@ -223,6 +224,14 @@ lib/
 ```
 
 ```text
+android/app/src/main/kotlin/com/pmorales/ghost/play/ # Native Android SAF & media layer
+├── MainActivity.kt                            # MethodChannel dispatcher (ghostplay/storage)
+├── MediaMetadataHelper.kt                     # Parallel duration cache, thumbnails & temp file caching
+├── SafFolderNavigator.kt                      # SAF URI lookup, folder selection & date cutoff helpers
+└── WhatsAppMediaScanner.kt                    # Unified weekly audio/video scanner & statuses reader
+```
+
+```text
 test/                                          # Unit & widget test suite (315+ tests)
 ├── app/                                       # Core tests (cubit, global, models, repos, services, view, widgets)
 ├── helpers/                                   # Shared test utilities (mocks.dart, pump_app.dart, service_locator.dart)
@@ -354,6 +363,25 @@ The application supports **6 languages** with compile-time type safety:
 | **lib/main.dart** | Initializes `WidgetsFlutterBinding`, Firebase, and `setupServiceLocator()`. Runs `FirebaseAppCheck.activate`, `LocalStorageService.initialize`, and `RemoteConfigService.initialize` in parallel, cleans expired cached transcriptions (`clearOldTranscriptions`), and launches `bootstrap(() => const AppPage())`. |
 | **lib/bootstrap.dart** | Configures `AppBlocObserver`, `FlutterError.onError`, and `PlatformDispatcher.instance.onError` to forward uncaught errors to `CrashService`. |
 | **lib/firebase_options.dart** | Auto-generated Firebase configuration per platform. |
+
+---
+
+## Android Native Layer (`ghostplay/storage`)
+
+The Android `MethodChannel` implementation under `android/app/src/main/kotlin/com/pmorales/ghost/play/` uses 4-space Kotlin indentation and is split into four focused files:
+
+| File | Role |
+|------|------|
+| **MainActivity.kt** | Registers `MethodChannel("ghostplay/storage")`, dispatches `getRecentAudios`, `getRecentVideos`, `getRecentStates`, `getThumbnailBytes`, and `cacheFile` to background threads, and returns results on the UI thread. |
+| **SafFolderNavigator.kt** | Resolves persisted SAF tree URIs (`resolvePersistedRootUri`), navigates to WhatsApp media subfolders (`findWhatsAppSubfolderDocId`), selects candidate weekly folders (`selectCandidateWeekFolders`), and filters files by recency (`extractFileNameEndOfDayMs`, `isFileWithinCutoff`). |
+| **WhatsAppMediaScanner.kt** | Provides `getRecentWeeklyMedia` (shared by both `.opus` voice notes and `.mp4` video notes, preserving `"is_video"` on videos) and `getRecentStates` (`.Statuses` images and videos). |
+| **MediaMetadataHelper.kt** | Extracts and caches durations in parallel (`resolveDurationsParallel` via `SharedPreferences`), generates JPEG thumbnails (`getThumbnailBytes`), and copies SAF URIs into `cacheDir` (`cacheFile`). |
+
+### Hybrid Weekly Folder & File Filtering
+To handle WhatsApp's year-end folder rollover bug (e.g., saving late-December notes inside `<year>01` alongside January files), deletions in old folders, and backup restores that reset modification times:
+
+- **Candidate folder union**: Scans the top `weeks` numeric folders by name, plus recently modified folders (`folder.lastModified >= cutoffMs`) — capped to `weeks + 4` to avoid scanning hundreds of folders after a mass backup restore — plus year-boundary fallbacks (`<year>01` in December and `<cutoffYear>01` when the window crosses a year).
+- **Per-file cutoff & filename date check**: Only includes `.opus` / `.mp4` files where `lastModified >= cutoffMs` and, when a `YYYYMMDD` date is present in the filename (e.g., `PTT-20261227-WA0001.opus`, `VID-20261227-WA0001.mp4`), the end of that day is also `>= cutoffMs`. Durations are resolved only for the filtered files.
 
 ---
 
