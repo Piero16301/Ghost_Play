@@ -8,39 +8,39 @@ environment:
   flutter: ">=3.50.0"
 
 dependencies:
-  bloc: ^9.2.2
-  country_flags: ^4.1.2
+  bloc: ^9.2.3
+  country_flags: ^4.2.0
   equatable: ^3.0.0
-  expressive_kit: ^2.0.1
-  firebase_ai: ^5.2.0
-  firebase_analytics: ^13.1.0
-  firebase_app_check: ^0.5.2
-  firebase_core: ^5.2.0
-  firebase_crashlytics: ^6.1.0
-  firebase_performance: ^0.12.2
-  firebase_remote_config: ^7.1.0
+  expressive_kit: ^2.1.3
+  firebase_ai: ^5.3.0
+  firebase_analytics: ^13.2.0
+  firebase_app_check: ^0.5.3
+  firebase_core: ^5.3.0
+  firebase_crashlytics: ^6.2.0
+  firebase_performance: ^0.12.3
+  firebase_remote_config: ^7.2.0
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.2
+  flutter_bloc: ^9.1.4
   flutter_localizations:
     sdk: flutter
-  flutter_markdown_plus: ^1.0.12
-  gal: ^3.0.1
+  flutter_markdown_plus: ^2.0.2
+  gal: ^3.0.2
   get_it: ^9.3.0
-  go_router: ^18.1.5
-  hugeicons: ^4.4.0
+  go_router: ^18.2.1
+  hugeicons: ^4.5.0
   intl: ^0.20.3
   just_audio: ^0.10.6
-  material_ui: ^1.12.0
+  material_ui: ^1.14.0
   package_info_plus: ^10.2.2
   saf: ^2.1.2
   shared_preferences: ^2.5.6
   video_player: ^2.14.1
 
 dev_dependencies:
-  bloc_lint: ^0.4.4
-  bloc_test: ^10.0.1
-  bloc_tools: ^0.1.0-dev.26
+  bloc_lint: ^0.4.5
+  bloc_test: ^10.0.2
+  bloc_tools: ^0.1.0-dev.28
   flutter_launcher_icons: ^0.14.4
   flutter_test:
     sdk: flutter
