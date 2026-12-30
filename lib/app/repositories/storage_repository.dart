@@ -33,6 +33,7 @@ class MockStorageRepository implements StorageRepository {
     required String uri,
     required int weeks,
   }) async {
+    await Future<void>.delayed(const Duration(seconds: 1));
     final now = DateTime.now();
     final cutoff = now.subtract(Duration(days: weeks * 7));
 
@@ -89,6 +90,7 @@ class MockStorageRepository implements StorageRepository {
 
   @override
   Future<List<dynamic>?> getRecentStates({required String uri}) async {
+    await Future<void>.delayed(const Duration(seconds: 1));
     final now = DateTime.now();
 
     return <Map<String, dynamic>>[
@@ -132,6 +134,7 @@ class MockStorageRepository implements StorageRepository {
     required String uri,
     required int weeks,
   }) async {
+    await Future<void>.delayed(const Duration(seconds: 1));
     final now = DateTime.now();
     final cutoff = now.subtract(Duration(days: weeks * 7));
 

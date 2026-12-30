@@ -20,12 +20,7 @@ class VideosHomeView extends StatelessWidget {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
         if (state.videosStatus.isLoading) {
-          return const Center(
-            child: SizedBox.square(
-              dimension: 120,
-              child: ExpressiveCircularProgressIndicator(),
-            ),
-          );
+          return const Center(child: ExpressiveCircularProgressIndicator());
         }
 
         if (state.videosStatus.isFailure) {
